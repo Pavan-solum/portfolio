@@ -1,36 +1,103 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Fullstack Portfolio
 
-## Getting Started
+A production-ready fullstack portfolio built with **Next.js**, **TypeScript**, **Tailwind CSS**, and **Supabase**. Deploy to Vercel in minutes.
 
-First, run the development server:
+## Features
+
+- Responsive portfolio pages (Home, Projects, Contact)
+- Fullstack contact form API with Supabase storage
+- Admin dashboard for project CRUD and contact review
+- Seed data fallback when Supabase is not configured
+- Vercel-ready with zero extra infrastructure
+
+## Tech Stack
+
+- **Frontend:** Next.js App Router, React, Tailwind CSS
+- **Backend:** Next.js Route Handlers
+- **Database:** Supabase (PostgreSQL)
+- **Validation:** Zod
+- **Deployment:** Vercel
+
+## Quick Start
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The site works immediately with seed project data. Configure Supabase and admin env vars to unlock the full backend.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Environment Variables
 
-## Learn More
+Copy `.env.example` to `.env.local`:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+cp .env.example .env.local
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Variable | Required | Description |
+|----------|----------|-------------|
+| `NEXT_PUBLIC_SUPABASE_URL` | For backend | Supabase project URL |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | For backend | Supabase anon/public key |
+| `SUPABASE_SERVICE_ROLE_KEY` | For admin CRUD | Supabase service role key |
+| `ADMIN_PASSWORD` | For admin login | Admin dashboard password |
+| `ADMIN_SECRET` | For admin login | Secret used to sign admin session cookie |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Supabase Setup (contact form)
 
-## Deploy on Vercel
+A `.env.local` file has been created in the project root. You only need to add your Supabase keys:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Create a free project at [supabase.com/dashboard](https://supabase.com/dashboard)
+2. Open **SQL Editor** → paste and run `supabase/schema.sql`
+3. Go to **Settings → API** and copy:
+   - **Project URL** → `NEXT_PUBLIC_SUPABASE_URL`
+   - **anon public** key → `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+   - **service_role** key → `SUPABASE_SERVICE_ROLE_KEY`
+4. Paste the values into `.env.local`
+5. **Restart** the dev server: `npm run dev`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The contact page shows a setup banner until Supabase is configured.
+
+## Admin Dashboard
+
+1. Set `ADMIN_PASSWORD` and `ADMIN_SECRET` in `.env.local`
+2. Visit `/admin/login`
+3. Manage projects and view contact submissions at `/admin`
+
+## Deploy to Vercel
+
+1. Push this repo to GitHub
+2. Import the repo in [Vercel](https://vercel.com)
+3. Add environment variables in Vercel project settings
+4. Deploy
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new)
+
+## Customize
+
+- Edit profile info in `src/lib/data/profile.ts`
+- Update seed projects in `src/lib/data/projects.ts`
+- Replace placeholder links (GitHub, LinkedIn, resume)
+
+## Project Structure
+
+```
+src/
+├── app/              # Pages and API routes
+├── components/       # UI and feature components
+├── lib/              # Supabase, auth, data helpers
+└── types/            # Shared TypeScript types
+supabase/
+└── schema.sql        # Database schema
+```
+
+## Scripts
+
+```bash
+npm run dev      # Start dev server
+npm run build    # Production build
+npm run start    # Start production server
+npm run lint     # Run ESLint
+```
