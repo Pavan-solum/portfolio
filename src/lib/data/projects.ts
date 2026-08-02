@@ -18,7 +18,7 @@ export const seedProjects: Project[] = [
       "PostgreSQL",
     ],
     github_url: "https://github.com/Pavan-solum/asset-management",
-    live_url: "https://asset-management-pearl.vercel.app",
+    live_url: "https://assetly-azure.vercel.app",
     image_url: "/projects/assetly.svg",
     problem:
       "IT teams need a clear way to track assets across tenants — inventory, ownership, warranties, and audit history — without juggling spreadsheets.",
