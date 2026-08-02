@@ -8,6 +8,7 @@ import {
 
 export const metadata = {
   title: "Admin Login",
+  robots: { index: false, follow: false },
 };
 
 export default async function AdminLoginPage() {
@@ -18,10 +19,8 @@ export default async function AdminLoginPage() {
   return (
     <section className="py-16">
       {!isAdminConfigured() ? (
-        <div className="mx-auto max-w-md rounded-2xl border border-amber-500/30 bg-amber-500/5 p-6 text-sm text-muted">
-          Set <code className="font-mono">ADMIN_EMAIL</code> + Supabase Auth, or{" "}
-          <code className="font-mono">ADMIN_PASSWORD</code> +{" "}
-          <code className="font-mono">ADMIN_SECRET</code> in environment variables.
+        <div className="mx-auto max-w-md rounded-2xl border border-border bg-surface p-6 text-sm text-muted">
+          Admin access is not available on this deployment.
         </div>
       ) : (
         <AdminLoginForm useSupabaseAuth={isSupabaseAuthAdminConfigured()} />

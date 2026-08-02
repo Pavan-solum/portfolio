@@ -57,11 +57,6 @@ export async function getFeaturedProjects(): Promise<Project[]> {
   return projects.filter((project) => project.featured).slice(0, 3);
 }
 
-export async function getProjectById(id: string): Promise<Project | null> {
-  const projects = await getProjects();
-  return projects.find((project) => project.id === id) ?? null;
-}
-
 export async function getProjectBySlug(slug: string): Promise<Project | null> {
   const projects = await getProjects();
   return projects.find((project) => project.slug === slug) ?? null;

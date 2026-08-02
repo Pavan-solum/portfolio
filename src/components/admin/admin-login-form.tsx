@@ -66,7 +66,7 @@ export function AdminLoginForm({ useSupabaseAuth = false }: AdminLoginFormProps)
               name="email"
               type="email"
               required
-              placeholder="admin@example.com"
+              placeholder="Email address"
             />
           </div>
         ) : null}

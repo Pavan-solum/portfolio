@@ -82,11 +82,10 @@ export function AdminDashboard({
         </div>
 
         {!supabaseConfigured ? (
-          <Card className="mb-8 border-amber-200 bg-amber-50 dark:border-amber-900 dark:bg-amber-950/30">
-            <p className="text-sm text-amber-800 dark:text-amber-200">
-              Supabase is not configured. The site uses seed data. Add Supabase
-              env vars and run the schema to enable project CRUD and contact
-              storage.
+          <Card className="mb-8 border-border bg-background">
+            <p className="text-sm text-muted">
+              Database is offline. Showing local project data. Project editing
+              is disabled until the backend is connected.
             </p>
           </Card>
         ) : null}

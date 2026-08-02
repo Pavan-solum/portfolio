@@ -13,7 +13,7 @@ export function AdminAnalytics({
     return (
       <Card className="mb-8">
         <p className="text-sm text-muted">
-          Analytics unavailable. Run the Supabase migration and add page view tracking.
+          Analytics unavailable right now.
         </p>
       </Card>
     );

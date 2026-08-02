@@ -57,7 +57,14 @@ export async function POST(request: Request) {
     });
 
     if (error) {
-      return NextResponse.json({ error: error.message }, { status: 500 });
+      console.error("Contact insert failed:", error.message);
+      return NextResponse.json(
+        {
+          error:
+            "Unable to send your message right now. Please email me directly instead.",
+        },
+        { status: 500 },
+      );
     }
 
     await sendContactNotification(parsed.data);

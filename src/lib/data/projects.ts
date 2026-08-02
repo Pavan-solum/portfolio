@@ -2,6 +2,40 @@ import type { Project } from "@/types";
 
 export const seedProjects: Project[] = [
   {
+    id: "0",
+    slug: "assetly",
+    title: "Assetly — IT Asset Management",
+    description:
+      "Personal multi-tenant SaaS for IT asset lifecycle, assignments, QR lookup, and executive dashboards.",
+    long_description:
+      "Assetly is my personal IT Asset & Remote Management Platform demo. Built as a multi-tenant SaaS for asset inventory, employee/department management, assignment workflows, warranty tracking, QR code lookup, audit trails, and dashboards. Live demo deployed on Vercel.",
+    tech_stack: [
+      "React",
+      "TypeScript",
+      "Material UI",
+      "Redux Toolkit",
+      "Vite",
+      "PostgreSQL",
+    ],
+    github_url: "https://github.com/Pavan-solum/asset-management",
+    live_url: "https://asset-management-pearl.vercel.app",
+    image_url: "/projects/assetly.svg",
+    problem:
+      "IT teams need a clear way to track assets across tenants — inventory, ownership, warranties, and audit history — without juggling spreadsheets.",
+    solution:
+      "Designed and built a multi-tenant React + TypeScript SPA with RBAC login, asset CRUD and lifecycle states, assignment/return flows, QR scan lookup, warranty/vendor tracking, and an executive dashboard.",
+    impact:
+      "Shipped a working personal SaaS demo with live deployment and documented architecture for multi-tenant asset operations.",
+    highlights: [
+      "Multi-tenant login with RBAC",
+      "Asset inventory & lifecycle CRUD",
+      "QR code generation & scan lookup",
+      "Assignment workflows & audit trail",
+    ],
+    featured: true,
+    sort_order: 0,
+  },
+  {
     id: "1",
     slug: "saas-platform",
     title: "SaaS Platform",
@@ -51,23 +85,23 @@ export const seedProjects: Project[] = [
   },
   {
     id: "3",
-    slug: "eps-pricing",
-    title: "EPS — Electronic Pricing System",
+    slug: "eps-e-paper-signage",
+    title: "EPS — E Paper Signage",
     description:
-      "Content and Image Library features for the Electronic Pricing System application.",
+      "Content and Image Library features for the E Paper Signage application.",
     long_description:
-      "Worked on Content and Image Library features for the EPS (Electronic Pricing System), enabling retailers to manage digital shelf content.",
+      "Worked on Content and Image Library features for the EPS (E Paper Signage) application, enabling retailers to manage digital signage content and media.",
     tech_stack: ["Vue.js", "JavaScript", "HTML", "CSS"],
     github_url: null,
     live_url: null,
     image_url: "/projects/eps-pricing.svg",
     problem:
-      "Retailers needed a centralized system to manage electronic pricing content and image assets across stores.",
+      "Retailers needed a centralized system to manage e-paper signage content and image assets across stores.",
     solution:
-      "Built Content and Image Library UI features with Vue.js for managing digital pricing assets and media.",
+      "Built Content and Image Library UI features with Vue.js for managing digital signage assets and media.",
     impact:
-      "Enabled efficient content management for electronic shelf labels across retail locations.",
-    highlights: ["Content Library", "Image Library", "Electronic Pricing"],
+      "Enabled efficient content management for e-paper signage across retail locations.",
+    highlights: ["Content Library", "Image Library", "E Paper Signage"],
     featured: false,
     sort_order: 3,
   },
@@ -156,31 +190,5 @@ export const seedProjects: Project[] = [
     ],
     featured: false,
     sort_order: 6,
-  },
-  {
-    id: "7",
-    slug: "pfoudler-item-search",
-    title: "Pfoudler Item Search",
-    description:
-      "Advanced field group search with intuitive UI, row details, context menus, and dynamic sorting.",
-    long_description:
-      "Created advanced field group search functionality with customized table components featuring row details, context menus, and dynamic sorting.",
-    tech_stack: ["Vue.js", "JavaScript", "Kendo UI"],
-    github_url: null,
-    live_url: null,
-    image_url: "/projects/pfoudler-item-search.svg",
-    problem:
-      "Users needed powerful field group search with rich table interactions including row details and context menus.",
-    solution:
-      "Built advanced search UI with customizable table components, context menus, and dynamic sorting capabilities.",
-    impact:
-      "Delivered an intuitive search experience that improved data discovery and user productivity.",
-    highlights: [
-      "Field group search",
-      "Context menus",
-      "Dynamic table sorting",
-    ],
-    featured: false,
-    sort_order: 7,
   },
 ];

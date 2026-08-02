@@ -94,7 +94,7 @@ export const profile = {
         "Delivered UI improvements and bug fixes across the SaaS platform to enhance usability and reliability.",
         "Contributed to 30% of the application's migration from Vue 2 to Vue 3 using Composition API and Vite.",
         "Built Widgets and Chatbot UI components for the SSP (Smart Store Platform) application.",
-        "Worked on Content and Image Library features for the EPS (Electronic Pricing System) application.",
+        "Worked on Content and Image Library features for the EPS (E Paper Signage) application.",
       ],
     },
     {
@@ -129,5 +129,3 @@ export const profile = {
     },
   ] satisfies Education[],
 };
-
-export const allSkills = profile.skillCategories.flatMap((group) => group.skills);

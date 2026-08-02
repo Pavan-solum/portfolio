@@ -74,7 +74,7 @@ export function ContactForm() {
           name="email"
           type="email"
           required
-          placeholder="you@example.com"
+              placeholder="you@company.com"
         />
       </div>
       <div>

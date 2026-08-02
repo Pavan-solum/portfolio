@@ -23,7 +23,3 @@ create policy "Public insert page views"
   on public.page_views
   for insert
   with check (true);
-
--- Update seed slugs (optional)
-update public.projects set slug = 'portfolio-platform' where title = 'Portfolio Platform' and slug is null;
-update public.projects set slug = 'task-manager-api' where title = 'Task Manager API' and slug is null;

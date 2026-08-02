@@ -31,40 +31,32 @@ The site works immediately with seed project data. Configure Supabase and admin 
 
 ## Environment Variables
 
-Copy `.env.example` to `.env.local`:
-
-```bash
-cp .env.example .env.local
-```
+Copy `.env.example` to `.env.local` and fill in values:
 
 | Variable | Required | Description |
 |----------|----------|-------------|
 | `NEXT_PUBLIC_SUPABASE_URL` | For backend | Supabase project URL |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | For backend | Supabase anon/public key |
 | `SUPABASE_SERVICE_ROLE_KEY` | For admin CRUD | Supabase service role key |
-| `ADMIN_PASSWORD` | For admin login | Admin dashboard password |
-| `ADMIN_SECRET` | For admin login | Secret used to sign admin session cookie |
+| `ADMIN_EMAIL` | Recommended | Supabase Auth admin email |
+| `ADMIN_PASSWORD` / `ADMIN_SECRET` | Fallback | Legacy password admin login |
+| `RESEND_API_KEY` | Optional | Email notifications on contact |
+| `NEXT_PUBLIC_SITE_URL` | Recommended | Canonical site URL for OG metadata |
 
-## Supabase Setup (contact form)
-
-A `.env.local` file has been created in the project root. You only need to add your Supabase keys:
+## Supabase Setup (contact form + admin)
 
 1. Create a free project at [supabase.com/dashboard](https://supabase.com/dashboard)
-2. Open **SQL Editor** → paste and run `supabase/schema.sql`
-3. Go to **Settings → API** and copy:
-   - **Project URL** → `NEXT_PUBLIC_SUPABASE_URL`
-   - **anon public** key → `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-   - **service_role** key → `SUPABASE_SERVICE_ROLE_KEY`
-4. Paste the values into `.env.local`
-5. **Restart** the dev server: `npm run dev`
+2. Open **SQL Editor** → run `supabase/schema.sql`, then `supabase/migrations/002_features.sql`
+3. Copy **Project URL**, **anon**, and **service_role** keys into `.env.local` (or Vercel env vars)
+4. Restart `npm run dev` / redeploy on Vercel
 
-The contact page shows a setup banner until Supabase is configured.
+Until Supabase is connected, the public site still works with local project data. Visitors can contact you via email/phone on the Contact page.
 
 ## Admin Dashboard
 
-1. Set `ADMIN_PASSWORD` and `ADMIN_SECRET` in `.env.local`
-2. Visit `/admin/login`
-3. Manage projects and view contact submissions at `/admin`
+1. Prefer Supabase Auth: set `ADMIN_EMAIL` and create that user in Supabase Auth
+2. Or use legacy password auth with `ADMIN_PASSWORD` + `ADMIN_SECRET`
+3. Visit `/admin/login` (not linked in public nav)
 
 ## Deploy to Vercel
 
