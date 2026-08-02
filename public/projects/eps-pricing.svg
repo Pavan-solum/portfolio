@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#713f12"/>
+  <rect x="48" y="48" width="704" height="354" rx="24" fill="#422006" stroke="#fbbf24" stroke-width="2"/>
+  <rect x="88" y="100" width="280" height="180" rx="14" fill="#b45309" opacity="0.4"/>
+  <rect x="392" y="100" width="320" height="85" rx="12" fill="#d97706" opacity="0.35"/>
+  <rect x="392" y="205" width="320" height="85" rx="12" fill="#d97706" opacity="0.25"/>
+  <text x="400" y="400" text-anchor="middle" fill="#fde68a" font-family="system-ui,sans-serif" font-size="26" font-weight="600">Electronic Pricing System</text>
+</svg>

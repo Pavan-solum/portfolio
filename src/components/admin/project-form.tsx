@@ -25,6 +25,7 @@ export function ProjectForm({ initial, onSuccess, onCancel }: ProjectFormProps) 
     const formData = new FormData(event.currentTarget);
     const payload = {
       title: String(formData.get("title") ?? ""),
+      slug: String(formData.get("slug") ?? ""),
       description: String(formData.get("description") ?? ""),
       long_description: String(formData.get("long_description") ?? ""),
       tech_stack: String(formData.get("tech_stack") ?? "")
@@ -33,6 +34,14 @@ export function ProjectForm({ initial, onSuccess, onCancel }: ProjectFormProps) 
         .filter(Boolean),
       github_url: String(formData.get("github_url") ?? ""),
       live_url: String(formData.get("live_url") ?? ""),
+      image_url: String(formData.get("image_url") ?? ""),
+      problem: String(formData.get("problem") ?? ""),
+      solution: String(formData.get("solution") ?? ""),
+      impact: String(formData.get("impact") ?? ""),
+      highlights: String(formData.get("highlights") ?? "")
+        .split(",")
+        .map((item) => item.trim())
+        .filter(Boolean),
       featured: formData.get("featured") === "on",
       sort_order: Number(formData.get("sort_order") ?? 0),
     };
@@ -67,6 +76,12 @@ export function ProjectForm({ initial, onSuccess, onCancel }: ProjectFormProps) 
       </h3>
       <form onSubmit={handleSubmit} className="mt-4 space-y-4">
         <Input name="title" defaultValue={initial?.title} placeholder="Title" required />
+        <Input name="slug" defaultValue={initial?.slug} placeholder="URL slug (optional)" />
+        <Input
+          name="image_url"
+          defaultValue={initial?.image_url ?? ""}
+          placeholder="Image URL (/projects/example.svg)"
+        />
         <Textarea
           name="description"
           defaultValue={initial?.description}
@@ -77,6 +92,14 @@ export function ProjectForm({ initial, onSuccess, onCancel }: ProjectFormProps) 
           name="long_description"
           defaultValue={initial?.long_description ?? ""}
           placeholder="Long description (optional)"
+        />
+        <Textarea name="problem" defaultValue={initial?.problem ?? ""} placeholder="Problem (case study)" />
+        <Textarea name="solution" defaultValue={initial?.solution ?? ""} placeholder="Solution (case study)" />
+        <Textarea name="impact" defaultValue={initial?.impact ?? ""} placeholder="Impact (case study)" />
+        <Input
+          name="highlights"
+          defaultValue={initial?.highlights?.join(", ")}
+          placeholder="Highlights (comma separated)"
         />
         <Input
           name="tech_stack"

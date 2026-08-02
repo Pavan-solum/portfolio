@@ -1,41 +1,48 @@
-import { createHmac, timingSafeEqual } from "crypto";
-import { cookies } from "next/headers";
+import { createClient } from "@/lib/supabase/server";
+import { isSupabaseConfigured } from "@/lib/supabase/server";
 
-const COOKIE_NAME = "admin_session";
-
-function getAdminSecret() {
-  return process.env.ADMIN_SECRET ?? process.env.ADMIN_PASSWORD ?? "";
+export function getAdminEmail() {
+  return process.env.ADMIN_EMAIL?.toLowerCase().trim() ?? "";
 }
 
-export function createAdminToken() {
-  const secret = getAdminSecret();
-  if (!secret) return null;
-
-  return createHmac("sha256", secret).update("admin-authenticated").digest("hex");
-}
-
-export function verifyAdminToken(token: string) {
-  const expected = createAdminToken();
-  if (!expected || token.length !== expected.length) return false;
-
-  try {
-    return timingSafeEqual(Buffer.from(token), Buffer.from(expected));
-  } catch {
-    return false;
-  }
+export function isSupabaseAuthAdminConfigured() {
+  return Boolean(isSupabaseConfigured() && getAdminEmail());
 }
 
 export async function isAdminAuthenticated() {
+  if (!isSupabaseConfigured()) {
+    return legacyPasswordAuth();
+  }
+
+  try {
+    const supabase = await createClient();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+
+    const adminEmail = getAdminEmail();
+    if (user && adminEmail && user.email?.toLowerCase() === adminEmail) {
+      return true;
+    }
+
+    return legacyPasswordAuth();
+  } catch {
+    return legacyPasswordAuth();
+  }
+}
+
+async function legacyPasswordAuth() {
+  const { cookies } = await import("next/headers");
+  const { verifyAdminToken, getAdminCookieName } = await import("@/lib/legacy-auth");
   const cookieStore = await cookies();
-  const token = cookieStore.get(COOKIE_NAME)?.value;
+  const token = cookieStore.get(getAdminCookieName())?.value;
   if (!token) return false;
   return verifyAdminToken(token);
 }
 
-export function getAdminCookieName() {
-  return COOKIE_NAME;
-}
-
 export function isAdminConfigured() {
-  return Boolean(process.env.ADMIN_PASSWORD && getAdminSecret());
+  return (
+    isSupabaseAuthAdminConfigured() ||
+    Boolean(process.env.ADMIN_PASSWORD && process.env.ADMIN_SECRET)
+  );
 }

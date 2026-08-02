@@ -10,14 +10,14 @@ export function Experience() {
         <SectionHeader
           eyebrow="Career"
           title="Professional experience"
-          description="2.5+ years building production web applications at Vince Software."
+          description="3+ years building enterprise SaaS and full-stack web applications."
         />
 
         <div className="relative space-y-6">
           <div className="absolute bottom-0 left-[1.125rem] top-0 hidden w-px bg-border md:block" />
 
           {profile.experience.map((item, index) => (
-            <div key={`${item.company}-${item.role}`} className="relative md:pl-12">
+            <div key={`${item.company}-${item.period}`} className="relative md:pl-12">
               <span className="absolute left-0 top-8 hidden h-9 w-9 items-center justify-center rounded-full border border-border bg-background font-mono text-xs font-medium text-accent md:flex">
                 {String(index + 1).padStart(2, "0")}
               </span>

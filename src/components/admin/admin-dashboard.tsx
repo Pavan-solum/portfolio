@@ -3,7 +3,8 @@
 import { useCallback, useState } from "react";
 import { useRouter } from "next/navigation";
 import { LogOut, Plus, Trash2 } from "lucide-react";
-import type { ContactSubmission, Project } from "@/types";
+import type { AnalyticsSummary, ContactSubmission, Project } from "@/types";
+import { AdminAnalytics } from "@/components/admin/admin-analytics";
 import { ProjectForm } from "@/components/admin/project-form";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -13,12 +14,14 @@ type AdminDashboardProps = {
   supabaseConfigured: boolean;
   initialProjects: Project[];
   initialContacts: ContactSubmission[];
+  initialAnalytics: AnalyticsSummary;
 };
 
 export function AdminDashboard({
   supabaseConfigured,
   initialProjects,
   initialContacts,
+  initialAnalytics,
 }: AdminDashboardProps) {
   const router = useRouter();
   const [projects, setProjects] = useState(initialProjects);
@@ -87,6 +90,8 @@ export function AdminDashboard({
             </p>
           </Card>
         ) : null}
+
+        <AdminAnalytics initialData={initialAnalytics} />
 
         <div className="mb-6 flex items-center justify-between">
           <h2 className="text-xl font-semibold">Projects</h2>

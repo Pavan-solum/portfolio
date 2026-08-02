@@ -1,19 +1,8 @@
 import { NextResponse } from "next/server";
-import { z } from "zod";
 import { isAdminAuthenticated } from "@/lib/auth";
+import { projectSchema } from "@/lib/project-schema";
 import { deleteProject, updateProject } from "@/lib/projects";
 import { isSupabaseAdminConfigured } from "@/lib/supabase/admin";
-
-const projectSchema = z.object({
-  title: z.string().min(2).optional(),
-  description: z.string().min(10).optional(),
-  long_description: z.string().optional(),
-  tech_stack: z.array(z.string()).optional(),
-  github_url: z.string().url().optional().or(z.literal("")),
-  live_url: z.string().url().optional().or(z.literal("")),
-  featured: z.boolean().optional(),
-  sort_order: z.number().optional(),
-});
 
 type RouteContext = {
   params: Promise<{ id: string }>;
@@ -34,7 +23,7 @@ export async function PATCH(request: Request, context: RouteContext) {
   try {
     const { id } = await context.params;
     const body = await request.json();
-    const parsed = projectSchema.safeParse(body);
+    const parsed = projectSchema.partial().safeParse(body);
 
     if (!parsed.success) {
       return NextResponse.json(
@@ -48,6 +37,7 @@ export async function PATCH(request: Request, context: RouteContext) {
       github_url:
         parsed.data.github_url === "" ? null : parsed.data.github_url,
       live_url: parsed.data.live_url === "" ? null : parsed.data.live_url,
+      image_url: parsed.data.image_url === "" ? null : parsed.data.image_url,
     };
 
     const project = await updateProject(id, payload);

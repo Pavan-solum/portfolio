@@ -1,0 +1,34 @@
+---
+title: "Building Reusable Table Components in Vue"
+description: "How I designed customizable tables with search, context menus, and dynamic sorting for warehouse operations."
+date: "2025-08-20"
+tags: ["Vue.js", "UI", "Components"]
+---
+
+## The problem
+
+Warehouse teams needed fast order lookup with flexible table views — row details, context menus, and dynamic sorting without rebuilding tables per screen.
+
+## The approach
+
+### Component architecture
+
+- Base table wrapper with slot-based columns
+- Search composable for field group filtering
+- Context menu layer decoupled from row data
+
+### UX details
+
+- Keyboard-friendly row focus states
+- Loading skeletons for async data
+- Empty states with actionable copy
+
+## Results
+
+The reusable table system reduced duplicate UI code and made new warehouse screens faster to ship. Search and sort interactions felt consistent across modules.
+
+## Stack
+
+- Vue.js + Kendo UI
+- Vuex for shared table state
+- REST APIs with Axios

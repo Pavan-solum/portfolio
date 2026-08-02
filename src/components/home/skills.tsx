@@ -9,19 +9,28 @@ export function Skills() {
     <section className="py-20 sm:py-24">
       <Container>
         <SectionHeader
-          eyebrow="Expertise"
-          title="Technical skills"
-          description="A toolkit shaped by production work across frontend, backend, and cloud."
+          eyebrow="Skills"
+          title="What I work with"
+          description="Core frontend stack first — then UI systems, backend, and tooling from production work."
         />
 
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-          {profile.skillCategories.map((group, index) => (
-            <Card
-              key={group.category}
-              hover
-              className={index === 0 || index === 3 ? "md:col-span-2" : undefined}
-            >
-              <h3 className="mb-4 font-mono text-xs font-medium uppercase tracking-[0.16em] text-accent">
+        <Card className="mb-6 border-accent/20 bg-accent-soft/40">
+          <p className="mb-3 font-mono text-xs font-medium uppercase tracking-[0.16em] text-accent">
+            Primary skills
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {profile.coreSkills.map((skill) => (
+              <Badge key={skill} variant="accent">
+                {skill}
+              </Badge>
+            ))}
+          </div>
+        </Card>
+
+        <div className="grid gap-4 sm:grid-cols-2">
+          {profile.skillCategories.map((group) => (
+            <Card key={group.category} hover>
+              <h3 className="mb-4 font-mono text-xs font-medium uppercase tracking-[0.16em] text-muted">
                 {group.category}
               </h3>
               <div className="flex flex-wrap gap-2">

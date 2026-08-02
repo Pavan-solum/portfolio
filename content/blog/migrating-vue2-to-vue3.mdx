@@ -1,0 +1,34 @@
+---
+title: "Migrating Vue 2 Components to Vue 3"
+description: "Lessons from migrating 20+ production components — composition API, Pinia, and performance wins."
+date: "2025-11-15"
+tags: ["Vue.js", "Migration", "Frontend"]
+---
+
+## Why we migrated
+
+Vue 3 brings better performance, improved TypeScript support, and a more flexible composition API. Our codebase had 20+ shared components still on Vue 2 patterns.
+
+## Key changes
+
+### 1. Options API → Composition API
+
+We gradually moved shared logic into composables. This reduced duplication across scheduler and workflow modules.
+
+### 2. Vuex → Pinia
+
+Pinia simplified store setup and made state easier to test. Data loading times improved by roughly **30%** after restructuring async flows.
+
+### 3. Breaking changes checklist
+
+- Updated lifecycle hooks (`destroyed` → `unmounted`)
+- Replaced filters with computed properties
+- Migrated global event bus to composable patterns
+
+## Takeaways
+
+- Migrate incrementally, module by module
+- Add visual regression checks for complex UI
+- Document shared composables early
+
+This migration improved maintainability and set us up for faster feature delivery.

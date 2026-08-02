@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { AdminDashboard } from "@/components/admin/admin-dashboard";
 import { isAdminAuthenticated } from "@/lib/auth";
+import { getPageViewStats } from "@/lib/analytics";
 import { getContactSubmissions } from "@/lib/contacts";
 import { getProjects } from "@/lib/projects";
 import { isSupabaseAdminConfigured } from "@/lib/supabase/admin";
@@ -16,9 +17,10 @@ export default async function AdminPage() {
     redirect("/admin/login");
   }
 
-  const [projects, contacts] = await Promise.all([
+  const [projects, contacts, pageViews] = await Promise.all([
     getProjects(),
     getContactSubmissions(),
+    getPageViewStats(),
   ]);
 
   return (
@@ -26,6 +28,11 @@ export default async function AdminPage() {
       supabaseConfigured={isSupabaseAdminConfigured()}
       initialProjects={projects}
       initialContacts={contacts}
+      initialAnalytics={{
+        pageViews,
+        contactCount: contacts.length,
+        projectCount: projects.length,
+      }}
     />
   );
 }

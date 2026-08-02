@@ -7,6 +7,7 @@ import { Skills } from "@/components/home/skills";
 import { ProjectCard } from "@/components/projects/project-card";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
+import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { SectionHeader } from "@/components/ui/section-header";
 import { profile } from "@/lib/data/profile";
 import { getFeaturedProjects } from "@/lib/projects";
@@ -24,7 +25,7 @@ export default async function HomePage() {
             <SectionHeader
               eyebrow="Work"
               title="Selected projects"
-              description="Enterprise and product work across Vue.js, React, and Node.js ecosystems."
+              description="Enterprise SaaS and product work — migrations, UI systems, and measurable impact."
               className="mb-0"
             />
             <Link href="/projects" className="shrink-0">
@@ -35,11 +36,13 @@ export default async function HomePage() {
             </Link>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-            {featuredProjects.map((project, index) => (
-              <ProjectCard key={project.id} project={project} index={index} />
-            ))}
-          </div>
+          <ScrollReveal>
+            <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+              {featuredProjects.map((project, index) => (
+                <ProjectCard key={project.id} project={project} index={index} />
+              ))}
+            </div>
+          </ScrollReveal>
         </Container>
       </section>
 
@@ -48,7 +51,7 @@ export default async function HomePage() {
           <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
             <SectionHeader
               eyebrow="About"
-              title="Design-minded engineer with a product focus"
+              title="Frontend-focused engineer for enterprise products"
               className="mb-0"
             />
             <div className="rounded-3xl border border-border/80 bg-surface p-8 shadow-sm sm:p-10">
@@ -67,7 +70,7 @@ export default async function HomePage() {
                     Focus
                   </p>
                   <p className="mt-2 font-medium text-foreground">
-                    Vue.js, React, UI systems
+                    {profile.subtitle}
                   </p>
                 </div>
               </div>
@@ -76,9 +79,15 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      <Skills />
-      <Experience />
-      <Education />
+      <ScrollReveal>
+        <Skills />
+      </ScrollReveal>
+      <ScrollReveal delay={0.05}>
+        <Experience />
+      </ScrollReveal>
+      <ScrollReveal delay={0.1}>
+        <Education />
+      </ScrollReveal>
     </>
   );
 }

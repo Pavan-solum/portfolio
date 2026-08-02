@@ -18,79 +18,95 @@ export type SkillCategory = {
 
 export const profile = {
   name: "Pavan Kumar V",
-  title: "Software Engineer",
+  title: "Frontend Engineer",
+  subtitle: "Vue.js · React · TypeScript",
   tagline:
-    "Frontend & full-stack developer building scalable web applications with Vue.js, React, and Node.js.",
-  bio: "Results-driven Software Engineer with 2.5+ years of experience in frontend and full-stack development. I specialize in HTML, CSS, JavaScript, TypeScript, Vue.js (2 & 3), React.js, and Node.js — with strong expertise in UI frameworks, state management, and cloud services integration.",
+    "I build enterprise SaaS UIs and full-stack features with Vue.js, React, and Node.js.",
+  bio: "Software Engineer with 3+ years building frontend and full-stack enterprise applications. Strong in Vue.js (2 & 3), React, TypeScript, and Node.js — with hands-on experience in Vue migrations, state management, reusable UI systems, and performance improvements.",
   email: "vpavan.j7@gmail.com",
   phone: "+91 8050693154",
   location: "Bangalore, India",
   github: "https://github.com/PavanTyss",
   linkedin: "https://linkedin.com/in/pavan-kumar-vel",
   resumeUrl: "/pavan.pdf",
+  /** Skills recruiters should see first */
+  coreSkills: [
+    "Vue.js (2 & 3)",
+    "React.js",
+    "TypeScript",
+    "JavaScript",
+    "Node.js",
+    "Vite",
+    "Pinia / Vuex",
+    "Tailwind CSS",
+  ],
   skillCategories: [
     {
-      category: "Languages",
-      skills: ["JavaScript", "TypeScript", "HTML", "CSS", "JSON"],
-    },
-    {
-      category: "Frontend",
-      skills: ["Vue.js (2 & 3)", "React.js", "Nuxt.js", "Next.js"],
-    },
-    {
-      category: "UI Libraries",
+      category: "Core stack",
       skills: [
-        "Bootstrap",
+        "Vue.js (2 & 3)",
+        "React.js",
+        "TypeScript",
+        "JavaScript",
+        "HTML",
+        "CSS",
+        "Nuxt.js",
+        "Next.js",
+      ],
+    },
+    {
+      category: "UI & state",
+      skills: [
         "Tailwind CSS",
         "PrimeVue",
         "Kendo UI",
-        "Chart.js",
         "Vuetify",
-        "vue-router",
+        "Bootstrap",
+        "Pinia",
+        "Vuex",
+        "Redux",
       ],
     },
     {
-      category: "Backend",
-      skills: ["Node.js", "Express.js", "RESTful APIs", "Axios"],
-    },
-    {
-      category: "State Management",
-      skills: ["Vuex", "Pinia", "Redux"],
-    },
-    {
-      category: "Databases",
-      skills: ["SQL", "MongoDB"],
-    },
-    {
-      category: "Cloud",
-      skills: ["AWS S3", "AWS Lambda", "EventBridge"],
-    },
-    {
-      category: "Tools",
+      category: "Backend & cloud",
       skills: [
-        "Git",
-        "GitHub",
-        "Bitbucket",
-        "Postman",
-        "VS Code",
-        "npm",
-        "Vite",
-        "Webpack",
-        "Jira",
-        "Notion",
+        "Node.js",
+        "Express.js",
+        "REST APIs",
+        "SQL",
+        "MongoDB",
+        "AWS S3",
+        "AWS Lambda",
       ],
+    },
+    {
+      category: "Tooling",
+      skills: ["Git", "Vite", "Webpack", "npm", "Postman", "Bitbucket", "Jira"],
     },
   ] satisfies SkillCategory[],
   experience: [
     {
       role: "Software Engineer",
-      company: "Vince Software India Pvt Ltd, Bangalore",
-      period: "Oct 2024 — Present",
+      company: "Solum Technologies India Private Limited, Bangalore",
+      period: "Apr 2025 — Present",
       highlights: [
-        "Migrated 20+ Vue components from Vue 2 to Vue 3.",
+        "Developed features for store schedule, sensor details, extended duration list, and label status email notifications in the SaaS application.",
+        "Delivered UI improvements and bug fixes across the SaaS platform to enhance usability and reliability.",
+        "Contributed to 30% of the application's migration from Vue 2 to Vue 3 using Composition API and Vite.",
+        "Built Widgets and Chatbot UI components for the SSP (Smart Store Platform) application.",
+        "Worked on Content and Image Library features for the EPS (Electronic Pricing System) application.",
+      ],
+    },
+    {
+      role: "Software Engineer",
+      company: "Vince Software India Pvt Ltd, Bangalore",
+      period: "Oct 2024 — Feb 2025",
+      highlights: [
+        "Led feature development and migrated 20+ Vue components from Vue 2 to Vue 3, improving maintainability.",
         "Optimized state management with Vuex/Pinia, reducing data loading times by 30%.",
-        "Developed role-based access control systems and improved API/database performance.",
-        "Worked on backend development with AWS Lambda and EventBridge.",
+        "Developed role-based access control systems, enhancing application security.",
+        "Improved API response times and database queries for better performance.",
+        "Worked on backend development with AWS Lambda and EventBridge for event-driven processing.",
       ],
     },
     {
@@ -98,9 +114,10 @@ export const profile = {
       company: "Vince Software India Pvt Ltd, Bangalore",
       period: "Nov 2022 — Sept 2024",
       highlights: [
-        "Developed web applications using Vue.js with a focus on UI improvements and component reusability.",
-        "Resolved UI-related bugs, including enhancing notifications and developing reusable search components.",
-        "Implemented advanced search functionalities with customized table features.",
+        "Developed and enhanced web applications using Vue.js with a focus on UI improvements and component reusability.",
+        "Integrated RESTful APIs and managed application state with Vuex/Pinia.",
+        "Resolved major UI-related bugs, including notifications, reusable search components, and language localization.",
+        "Implemented advanced search functionalities with customized table features for user-friendly data display.",
       ],
     },
   ] satisfies Experience[],
@@ -113,5 +130,4 @@ export const profile = {
   ] satisfies Education[],
 };
 
-// Flat list for simple displays
 export const allSkills = profile.skillCategories.flatMap((group) => group.skills);

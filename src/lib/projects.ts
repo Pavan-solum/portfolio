@@ -1,12 +1,15 @@
 import { seedProjects } from "@/lib/data/projects";
+import { slugify } from "@/lib/slugify";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/server";
 import type { Project } from "@/types";
 
 function mapProject(row: Record<string, unknown>): Project {
+  const title = String(row.title);
   return {
     id: String(row.id),
-    title: String(row.title),
+    slug: row.slug ? String(row.slug) : slugify(title),
+    title,
     description: String(row.description),
     long_description: row.long_description ? String(row.long_description) : null,
     tech_stack: Array.isArray(row.tech_stack)
@@ -14,6 +17,13 @@ function mapProject(row: Record<string, unknown>): Project {
       : [],
     github_url: row.github_url ? String(row.github_url) : null,
     live_url: row.live_url ? String(row.live_url) : null,
+    image_url: row.image_url ? String(row.image_url) : null,
+    problem: row.problem ? String(row.problem) : null,
+    solution: row.solution ? String(row.solution) : null,
+    impact: row.impact ? String(row.impact) : null,
+    highlights: Array.isArray(row.highlights)
+      ? row.highlights.map(String)
+      : [],
     featured: Boolean(row.featured),
     sort_order: Number(row.sort_order ?? 0),
     created_at: row.created_at ? String(row.created_at) : undefined,
@@ -52,6 +62,11 @@ export async function getProjectById(id: string): Promise<Project | null> {
   return projects.find((project) => project.id === id) ?? null;
 }
 
+export async function getProjectBySlug(slug: string): Promise<Project | null> {
+  const projects = await getProjects();
+  return projects.find((project) => project.slug === slug) ?? null;
+}
+
 export async function createProject(
   project: Omit<Project, "id" | "created_at">,
 ): Promise<Project> {
@@ -62,7 +77,10 @@ export async function createProject(
 
   const { data, error } = await admin
     .from("projects")
-    .insert(project)
+    .insert({
+      ...project,
+      slug: project.slug || slugify(project.title),
+    })
     .select("*")
     .single();
 

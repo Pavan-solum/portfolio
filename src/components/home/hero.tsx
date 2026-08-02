@@ -1,95 +1,150 @@
+"use client";
+
 import Link from "next/link";
+import { motion } from "framer-motion";
 import { ArrowRight, Download, MapPin } from "lucide-react";
 import { profile } from "@/lib/data/profile";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Container } from "@/components/ui/container";
 
 const stats = [
-  { value: "2.5+", label: "Years experience" },
-  { value: "20+", label: "Vue components migrated" },
-  { value: "30%", label: "Faster data loading" },
-  { value: "3", label: "Key products shipped" },
+  { value: "3+", label: "Years experience" },
+  { value: "30%", label: "Vue 2 → 3 migration share" },
+  { value: "20+", label: "Components migrated" },
+  { value: "7", label: "Products shipped" },
 ];
 
 export function Hero() {
   return (
     <section className="relative overflow-hidden border-b border-border/60">
-      <Container className="py-20 sm:py-28 lg:py-32">
-        <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
+      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:py-28">
+        <div className="grid items-center gap-12 lg:grid-cols-[1.2fr_0.8fr]">
           <div>
-            <div className="animate-fade-up mb-6 flex flex-wrap items-center gap-3">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45 }}
+              className="mb-5 flex flex-wrap items-center gap-3"
+            >
               <Badge variant="accent">Open to opportunities</Badge>
+              <span className="text-sm font-medium text-foreground">
+                {profile.title}
+              </span>
+              <span className="text-muted">·</span>
               <span className="inline-flex items-center gap-1.5 text-sm text-muted">
                 <MapPin className="h-3.5 w-3.5" />
                 {profile.location}
               </span>
-            </div>
+            </motion.div>
 
-            <h1 className="animate-fade-up-delay-1 max-w-3xl text-4xl font-semibold leading-[1.08] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-              Building polished interfaces &{" "}
-              <span className="bg-gradient-to-r from-accent to-violet-400 bg-clip-text text-transparent">
-                reliable full-stack products
-              </span>
-            </h1>
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.08 }}
+              className="max-w-2xl text-4xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-5xl"
+            >
+              {profile.name}
+            </motion.h1>
 
-            <p className="animate-fade-up-delay-2 mt-6 max-w-2xl text-lg leading-8 text-muted">
-              I&apos;m <span className="font-medium text-foreground">{profile.name}</span>
-              , a {profile.title.toLowerCase()} specializing in Vue.js, React,
-              and Node.js — with a focus on performance, reusable components, and
-              clean UX.
-            </p>
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.14 }}
+              className="mt-3 text-lg font-medium text-accent sm:text-xl"
+            >
+              {profile.subtitle}
+            </motion.p>
 
-            <div className="animate-fade-up-delay-3 mt-10 flex flex-wrap gap-3">
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.2 }}
+              className="mt-5 max-w-xl text-base leading-7 text-muted sm:text-lg sm:leading-8"
+            >
+              {profile.tagline} Focused on migrations, reusable components, and
+              measurable performance gains.
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.26 }}
+              className="mt-6 flex flex-wrap gap-2"
+            >
+              {profile.coreSkills.slice(0, 6).map((skill) => (
+                <Badge key={skill} variant="muted">
+                  {skill}
+                </Badge>
+              ))}
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.32 }}
+              className="mt-9 flex flex-wrap gap-3"
+            >
               <Link href="/projects">
                 <Button size="lg">
-                  View my work
+                  View projects
                   <ArrowRight className="h-4 w-4" />
                 </Button>
               </Link>
               <a href={profile.resumeUrl} download>
                 <Button variant="secondary" size="lg">
                   <Download className="h-4 w-4" />
-                  Download resume
+                  Resume
                 </Button>
               </a>
-            </div>
+              <Link href="/contact">
+                <Button variant="ghost" size="lg">
+                  Contact
+                </Button>
+              </Link>
+            </motion.div>
           </div>
 
-          <div className="animate-fade-up-delay-2">
-            <div className="rounded-3xl border border-border/80 bg-surface p-6 shadow-xl shadow-accent/5 sm:p-8">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.97, y: 16 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.22 }}
+          >
+            <div className="rounded-3xl border border-border/80 bg-surface p-6 shadow-xl shadow-accent/5 sm:p-7">
               <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted">
-                At a glance
+                Impact
               </p>
-              <div className="mt-6 grid grid-cols-2 gap-4">
-                {stats.map((stat) => (
-                  <div
+              <div className="mt-5 grid grid-cols-2 gap-3">
+                {stats.map((stat, index) => (
+                  <motion.div
                     key={stat.label}
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.35, delay: 0.3 + index * 0.06 }}
                     className="rounded-2xl border border-border/70 bg-background p-4"
                   >
                     <p className="text-2xl font-semibold tracking-tight text-foreground">
                       {stat.value}
                     </p>
-                    <p className="mt-1 text-sm leading-snug text-muted">
+                    <p className="mt-1 text-xs leading-snug text-muted sm:text-sm">
                       {stat.label}
                     </p>
-                  </div>
+                  </motion.div>
                 ))}
               </div>
 
-              <div className="mt-6 rounded-2xl bg-accent-soft p-4">
+              <div className="mt-5 rounded-2xl bg-accent-soft p-4">
                 <p className="text-sm font-medium text-foreground">
-                  Currently at Vince Software
+                  Currently at Solum Technologies
                 </p>
-                <p className="mt-1 text-sm text-muted">
-                  Migrating Vue 2 → 3, optimizing state management, and building
-                  AWS-backed features.
+                <p className="mt-1 text-sm leading-relaxed text-muted">
+                  SaaS · SSP · EPS — Vue 3 Composition API, Vite, and production
+                  UI features.
                 </p>
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
-      </Container>
+      </div>
     </section>
   );
 }

@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { isAdminAuthenticated } from "@/lib/auth";
+import { sendContactNotification } from "@/lib/email";
+import { getClientIp, rateLimit } from "@/lib/rate-limit";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/server";
 
@@ -8,10 +10,21 @@ const contactSchema = z.object({
   name: z.string().min(2).max(100),
   email: z.string().email(),
   message: z.string().min(10).max(2000),
+  website: z.string().optional(),
 });
 
 export async function POST(request: Request) {
   try {
+    const ip = getClientIp(request);
+    const limit = rateLimit(`contact:${ip}`, 5, 60_000);
+
+    if (!limit.success) {
+      return NextResponse.json(
+        { error: "Too many requests. Please try again in a minute." },
+        { status: 429 },
+      );
+    }
+
     const body = await request.json();
     const parsed = contactSchema.safeParse(body);
 
@@ -20,6 +33,10 @@ export async function POST(request: Request) {
         { error: "Invalid form data", details: parsed.error.flatten() },
         { status: 400 },
       );
+    }
+
+    if (parsed.data.website) {
+      return NextResponse.json({ success: true });
     }
 
     if (!isSupabaseConfigured()) {
@@ -42,6 +59,8 @@ export async function POST(request: Request) {
     if (error) {
       return NextResponse.json({ error: error.message }, { status: 500 });
     }
+
+    await sendContactNotification(parsed.data);
 
     return NextResponse.json({ success: true });
   } catch {

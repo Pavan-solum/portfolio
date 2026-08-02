@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#4c1d95"/>
+  <rect x="48" y="48" width="704" height="354" rx="24" fill="#2e1065" stroke="#a78bfa" stroke-width="2"/>
+  <rect x="88" y="120" width="180" height="120" rx="16" fill="#7c3aed" opacity="0.45"/>
+  <rect x="292" y="120" width="420" height="56" rx="12" fill="#8b5cf6" opacity="0.35"/>
+  <rect x="292" y="192" width="320" height="56" rx="12" fill="#8b5cf6" opacity="0.25"/>
+  <circle cx="178" cy="180" r="28" fill="#c4b5fd" opacity="0.6"/>
+  <text x="400" y="400" text-anchor="middle" fill="#ddd6fe" font-family="system-ui,sans-serif" font-size="28" font-weight="600">Smart Store Platform</text>
+</svg>

@@ -6,7 +6,11 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
 
-export function AdminLoginForm() {
+type AdminLoginFormProps = {
+  useSupabaseAuth?: boolean;
+};
+
+export function AdminLoginForm({ useSupabaseAuth = false }: AdminLoginFormProps) {
   const router = useRouter();
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -22,7 +26,10 @@ export function AdminLoginForm() {
       const response = await fetch("/api/admin/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ password: formData.get("password") }),
+        body: JSON.stringify({
+          email: formData.get("email") || undefined,
+          password: formData.get("password"),
+        }),
       });
 
       if (!response.ok) {
@@ -41,14 +48,31 @@ export function AdminLoginForm() {
 
   return (
     <Card className="mx-auto max-w-md">
-      <h1 className="text-2xl font-bold">Admin Login</h1>
-      <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
-        Sign in to manage projects and view contact submissions.
+      <h1 className="text-2xl font-bold text-foreground">Admin Login</h1>
+      <p className="mt-2 text-sm text-muted">
+        {useSupabaseAuth
+          ? "Sign in with your Supabase admin account."
+          : "Sign in to manage projects and view contact submissions."}
       </p>
 
       <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+        {useSupabaseAuth ? (
+          <div>
+            <label htmlFor="email" className="mb-2 block text-sm font-medium text-foreground">
+              Email
+            </label>
+            <Input
+              id="email"
+              name="email"
+              type="email"
+              required
+              placeholder="admin@example.com"
+            />
+          </div>
+        ) : null}
+
         <div>
-          <label htmlFor="password" className="mb-2 block text-sm font-medium">
+          <label htmlFor="password" className="mb-2 block text-sm font-medium text-foreground">
             Password
           </label>
           <Input
@@ -56,7 +80,7 @@ export function AdminLoginForm() {
             name="password"
             type="password"
             required
-            placeholder="Enter admin password"
+            placeholder="Enter password"
           />
         </div>
 

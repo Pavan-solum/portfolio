@@ -1,19 +1,8 @@
 import { NextResponse } from "next/server";
-import { z } from "zod";
 import { isAdminAuthenticated } from "@/lib/auth";
+import { normalizeProjectInput, projectSchema } from "@/lib/project-schema";
 import { createProject, getProjects } from "@/lib/projects";
 import { isSupabaseAdminConfigured } from "@/lib/supabase/admin";
-
-const projectSchema = z.object({
-  title: z.string().min(2),
-  description: z.string().min(10),
-  long_description: z.string().optional(),
-  tech_stack: z.array(z.string()).default([]),
-  github_url: z.string().url().optional().or(z.literal("")),
-  live_url: z.string().url().optional().or(z.literal("")),
-  featured: z.boolean().default(false),
-  sort_order: z.number().default(0),
-});
 
 export async function GET() {
   const projects = await getProjects();
@@ -43,12 +32,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const project = await createProject({
-      ...parsed.data,
-      github_url: parsed.data.github_url || null,
-      live_url: parsed.data.live_url || null,
-    });
-
+    const project = await createProject(normalizeProjectInput(parsed.data));
     return NextResponse.json(project, { status: 201 });
   } catch (error) {
     const message =

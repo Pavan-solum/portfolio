@@ -7,6 +7,7 @@ const footerLinks = [
   { href: "/", label: "Home" },
   { href: "/projects", label: "Projects" },
   { href: "/contact", label: "Contact" },
+  { href: "/blog", label: "Blog" },
   { href: profile.resumeUrl, label: "Resume" },
 ];
 
