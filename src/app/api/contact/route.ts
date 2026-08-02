@@ -43,7 +43,7 @@ export async function POST(request: Request) {
       return NextResponse.json(
         {
           error:
-            "Contact form is not configured yet. Add Supabase environment variables.",
+            "Unable to send your message right now. Please email me directly instead.",
         },
         { status: 503 },
       );
