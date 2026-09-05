@@ -8,7 +8,7 @@ export const seedProjects: Project[] = [
     description:
       "Personal multi-tenant SaaS for IT asset lifecycle, assignments, QR lookup, and executive dashboards.",
     long_description:
-      "Assetly is my personal IT Asset & Remote Management Platform demo. Built as a multi-tenant SaaS for asset inventory, employee/department management, assignment workflows, warranty tracking, QR code lookup, audit trails, and dashboards. Live demo deployed on Vercel.",
+      "Assetly is my personal IT Asset & Remote Management Platform demo. Built as a multi-tenant SaaS for asset inventory, employee/department management, assignment workflows, warranty tracking, QR code lookup, audit trails, and dashboards. Live demo: https://assetly-web.vercel.app — recruiter preview (read-only) guest@assetly.demo / ViewOnly@2026.",
     tech_stack: [
       "React",
       "TypeScript",
@@ -17,8 +17,8 @@ export const seedProjects: Project[] = [
       "Vite",
       "PostgreSQL",
     ],
-    github_url: "https://github.com/Pavan-solum/asset-management",
-    live_url: "https://assetly-azure.vercel.app",
+    github_url: "https://github.com/404FoundersLab/assetly",
+    live_url: "https://assetly-web.vercel.app",
     image_url: "/projects/assetly.svg",
     problem:
       "IT teams need a clear way to track assets across tenants — inventory, ownership, warranties, and audit history — without juggling spreadsheets.",
@@ -31,6 +31,7 @@ export const seedProjects: Project[] = [
       "Asset inventory & lifecycle CRUD",
       "QR code generation & scan lookup",
       "Assignment workflows & audit trail",
+      "Read-only guest demo: guest@assetly.demo / ViewOnly@2026",
     ],
     featured: true,
     sort_order: 0,
